@@ -1,43 +1,61 @@
 # References
 
-## Coding Standard Documentations
+External resources the team uses. Check the date and version on each resource before you rely on it.
 
-### [Concrete CMS Developers Documentation](https://documentation.concretecms.org/developers)
-A practical guide on creating websites from beginning to end with Concrete CMS.
+## Concrete CMS
 
+- [Concrete CMS developer documentation](https://documentation.concretecms.org/developers): the primary reference for APIs, packages, blocks, and themes.
+- [Coding style guidelines](https://documentation.concretecms.org/developers/appendix/coding-style-guidelines): the official PHP, HTML, JavaScript, and CSS style rules.
+- [Deprecated code reference](https://documentation.concretecms.org/developers/appendix/deprecated-code-reference-ongoing): use it to find modern replacements for old APIs.
+- [Security overview](https://documentation.concretecms.org/developers/security): the entry point for the security guides, including CSRF, XSS, SQL injection, and uploads.
+- [Clean Code PHP](https://github.com/jupeter/clean-code-php): general PHP guidance that applies well to Concrete code. Concrete's own guidelines take precedence where they differ.
 
-### [Concrete CMS CheatSheet](https://github.com/shahroq/whale_c5_cheat_sheet)
-This is a collection of Concrete CMS cheat sheets, based on the C5 V8+ source code.
+## PHP
 
+- [PHP supported versions](https://www.php.net/supported-versions.php): check which PHP releases still receive security fixes.
+- [PSR-12: Extended coding style](https://www.php-fig.org/psr/psr-12/): the coding style used by Concrete 9 and later.
+- [PHP: The Right Way](https://phptherightway.com/): a quick reference to current PHP practice.
+- [PHP-CS-Fixer](https://cs.symfony.com/): the formatter behind Concrete's `c5:phpcs` command.
+- [Carbon](https://carbon.nesbot.com/docs/): date and time handling.
 
-### [Concrete CMS CheatSheet (webli)](https://www.webli.us/cheatsheet/doku.php)
-It's another cheatsheet with nice representation you may want to follow.
+## Database
 
+- [Doctrine DBAL](https://www.doctrine-project.org/projects/dbal.html): the database abstraction layer that Concrete builds on. Check the version your project uses, because the method names differ between major versions.
 
-### [PHP Standards Recommendations](https://www.php-fig.org/psr/)
-Concrete CMS follows the PHP Framework Interoperability Group's PSR guidelines for code style.
-For version 7 and version 8 follow [PSR-1](http://www.php-fig.org/psr/psr-1/) [PSR-2](http://www.php-fig.org/psr/psr-2/) For version 9 and above follow [PSR-1](http://www.php-fig.org/psr/psr-1/) [PSR-12](http://www.php-fig.org/psr/psr-12/)
+## Frontend
 
+- [Vue.js guide](https://vuejs.org/guide/introduction.html): the official Vue 3 guide, including Single-File Components and the Composition API.
+- [Vue.js style guide](https://vuejs.org/style-guide/): component naming and template conventions.
+- [Tailwind CSS documentation](https://tailwindcss.com/docs): utility classes and installation for each build tool.
+- [WCAG 2.2](https://www.w3.org/TR/WCAG22/): the accessibility standard our interfaces should meet.
 
-### [PHP The Right Way](https://phptherightway.com/)
-PHP: The Right Way is an easy-to-read, quick reference for PHP popular coding standards, links to authoritative tutorials around the Web and what the contributors consider to be best practices at the present time.
+## API
 
-IMO, reading this documentation is enough to be a good `PHP` programmer. Strongly recommended following.
+- [OpenAPI Specification](https://spec.openapis.org/oas/latest.html): the standard format for documenting HTTP APIs.
+- [RFC 9110: HTTP Semantics](https://www.rfc-editor.org/rfc/rfc9110): the definitive reference for methods and status codes.
 
+## Security
 
-### [Clean Code PHP](https://github.com/jupeter/clean-code-php)
-It's a very simple guideline to write clean codes in PHP. **Strongly recommended** following.
+- [OWASP Cheat Sheet Series](https://cheatsheetseries.owasp.org/): focused guidance for input validation, authentication, file uploads, and more.
 
+## Versioning and changelogs
 
-## Official Documentations (libraries)
+- [Semantic Versioning](https://semver.org/): version number rules.
+- [Keep a Changelog](https://keepachangelog.com/en/1.1.0/): changelog format and principles.
 
-### [Carbon](https://carbon.nesbot.com/docs/)
-The Carbon is a useful helper class which is inherited from the PHP DateTime class.
+## GitHub and Git
 
+- [Git flow cheat sheet (English)](https://danielkummer.github.io/git-flow-cheatsheet/index.html)
+- [Atlassian: comparing workflows](https://www.atlassian.com/git/tutorials/comparing-workflows)
+- [GitHub: About protected branches](https://docs.github.com/en/repositories/configuring-branches-and-merges-in-your-repository/managing-protected-branches/about-protected-branches)
+- [GitHub: About code owners](https://docs.github.com/en/repositories/managing-your-repositorys-settings-and-features/customizing-your-repository/about-code-owners)
+- [GitHub: Security hardening for GitHub Actions](https://docs.github.com/en/actions/security-for-github-actions/security-guides/security-hardening-for-github-actions)
 
-### [Doctrine](https://www.doctrine-project.org/)
-The Doctrine Project is the home to several PHP libraries primarily focused on database storage and object mapping. The core projects are the [Object Relational Mapper (ORM)](https://www.doctrine-project.org/projects/orm.html) and the [Database Abstraction Layer (DBAL)](https://www.doctrine-project.org/projects/dbal.html) it is built upon.
+## Code review
 
+- [Google: Code review developer guide](https://google.github.io/eng-practices/review/)
+- [Phauer: Code review guidelines](https://phauer.com/2018/code-review-guidelines/)
 
-### [Stash](https://www.stashphp.com/index.html)
-Stash makes it easy to speed up your code by caching the results of expensive functions or code. Certain actions, like database queries or calls to external APIs, take a lot of time to run but tend to have the same results over short periods of time. This makes it much more efficient to store the results and call them back up later.
+## Documentation
+
+- [Docsify documentation](https://docsify.js.org/): the tool this handbook uses. Check its docs before changing `index.html` or the sidebar.

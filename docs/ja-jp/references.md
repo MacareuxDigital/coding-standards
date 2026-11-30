@@ -1,43 +1,61 @@
 # リファレンス
 
-## 符号化標準文書
+チームが使う外部リソースです。参照する前に、各リソースの日付とバージョンを確認してください。
 
-### [Concrete CMS Developers Documentation](https://documentation.concretecms.org/developers)
-Concrete CMSを使って最初から最後までWebサイトを作るための実践的なガイドです。
+## Concrete CMS
 
+- [Concrete CMS 開発者ドキュメント](https://documentation.concretecms.org/developers): API、パッケージ、ブロック、テーマの主要なリファレンスです。
+- [コーディングスタイルガイド](https://documentation.concretecms.org/developers/appendix/coding-style-guidelines): PHP、HTML、JavaScript、CSS に関する公式のスタイルルールです。
+- [非推奨コードのリファレンス](https://documentation.concretecms.org/developers/appendix/deprecated-code-reference-ongoing): 古い API の新しい置き換え先を探すのに使います。
+- [セキュリティ概要](https://documentation.concretecms.org/developers/security): CSRF、XSS、SQL インジェクション、アップロードなどのセキュリティガイドの入口です。
+- [Clean Code PHP](https://github.com/jupeter/clean-code-php): Concrete のコードにも当てはまる一般的な PHP の指針です。Concrete 公式のガイドラインと違う場合は、公式を優先してください。
 
-### [Concrete CMS CheatSheet](https://github.com/shahroq/whale_c5_cheat_sheet)
-これは、C5 V8+のソースコードに基づいたConcrete CMSのチートシート集です。
+## PHP
 
+- [PHP の対応バージョン](https://www.php.net/supported-versions.php): セキュリティ修正を受けられる PHP のリリースを確認します。
+- [PSR-12: 拡張コーディングスタイル](https://www.php-fig.org/psr/psr-12/): Concrete 9 以降で使われるコーディングスタイルです。
+- [PHP: The Right Way](https://phptherightway.com/): 現在の PHP のベストプラクティスを手早く確認できるガイドです。
+- [PHP-CS-Fixer](https://cs.symfony.com/): Concrete の `c5:phpcs` コマンドの基になっているフォーマッターです。
+- [Carbon](https://carbon.nesbot.com/docs/): 日付と時刻の処理に使えます。
 
-### [Concrete CMS CheatSheet (webli)](https://www.webli.us/cheatsheet/doku.php)
-これは、あなたがフォローしたいと思う素敵な表現を持つ別のチートシートです。
+## データベース
 
+- [Doctrine DBAL](https://www.doctrine-project.org/projects/dbal.html): Concrete が基盤とするデータベース抽象化レイヤーです。メジャーバージョンごとにメソッド名が異なるため、プロジェクトが使うバージョンを確認してください。
 
-### [PHP Standards Recommendations](https://www.php-fig.org/psr/)
-Concrete CMS は、PHP Framework Interoperability Group の PSR ガイドラインに沿ったコードスタイルを採用しています。
-For version 7 and version 8 follow [PSR-1](http://www.php-fig.org/psr/psr-1/) [PSR-2](http://www.php-fig.org/psr/psr-2/) For version 9 and above follow [PSR-1](http://www.php-fig.org/psr/psr-1/) [PSR-12](http://www.php-fig.org/psr/psr-12/)
+## フロントエンド
 
+- [Vue.js ガイド](https://ja.vuejs.org/guide/introduction.html): Single-File Component や Composition API を含む、Vue 3 の公式ガイドです。
+- [Vue.js スタイルガイド](https://ja.vuejs.org/style-guide/): コンポーネントの命名とテンプレートの規約です。
+- [Tailwind CSS ドキュメント](https://tailwindcss.com/docs): ユーティリティクラスと、ビルドツールごとのインストール方法です。
+- [WCAG 2.2](https://www.w3.org/TR/WCAG22/): 画面が満たすべきアクセシビリティの標準です。
 
-### [PHP The Right Way](https://phptherightway.com/)
-PHP: The Right Wayは、PHPの一般的なコーディングスタンダード、ウェブ上の権威あるチュートリアルへのリンク、そして寄稿者が考える現時点でのベストプラクティスについての、読みやすいクイックリファレンスです。
+## API
 
-IMOでは、このドキュメントを読むだけで、良い`PHP`プログラマーになることができます。強くお勧めします。
+- [OpenAPI Specification](https://spec.openapis.org/oas/latest.html): HTTP API を文書化するための標準形式です。
+- [RFC 9110: HTTP Semantics](https://www.rfc-editor.org/rfc/rfc9110): HTTP のメソッドとステータスコードの正式なリファレンスです。
 
+## セキュリティ
 
-### [Clean Code PHP](https://github.com/jupeter/clean-code-php)
-PHPできれいなコードを書くための、とてもシンプルなガイドラインです。**強くお勧めします**。
+- [OWASP Cheat Sheet Series](https://cheatsheetseries.owasp.org/): 入力検証、認証、ファイルアップロードなどに関する集中的なガイドです。
 
+## バージョニングと変更履歴
 
-## Official Documentations (libraries)
+- [セマンティックバージョニング](https://semver.org/lang/ja/): バージョン番号のルールです。
+- [Keep a Changelog](https://keepachangelog.com/ja/1.1.0/): 変更履歴の形式と考え方です。
 
-### [Carbon](https://carbon.nesbot.com/docs/)
-Carbonは、PHPのDateTimeクラスを継承した便利なヘルパークラスです。
+## GitHub と Git
 
+- [Git flow チートシート（英語）](https://danielkummer.github.io/git-flow-cheatsheet/index.html)
+- [Atlassian: ワークフローの比較](https://www.atlassian.com/git/tutorials/comparing-workflows)
+- [GitHub: ブランチ保護について](https://docs.github.com/ja/repositories/configuring-branches-and-merges-in-your-repository/managing-protected-branches/about-protected-branches)
+- [GitHub: CODEOWNERS について](https://docs.github.com/ja/repositories/managing-your-repositorys-settings-and-features/customizing-your-repository/about-code-owners)
+- [GitHub: GitHub Actions のセキュリティ強化](https://docs.github.com/ja/actions/security-for-github-actions/security-guides/security-hardening-for-github-actions)
 
-### [Doctrine](https://www.doctrine-project.org/)
-Doctrineプロジェクトは、主にデータベースストレージとオブジェクトマッピングに焦点を当てたいくつかのPHPライブラリの本拠地です。 The core projects are the [Object Relational Mapper (ORM)](https://www.doctrine-project.org/projects/orm.html) and the [Database Abstraction Layer (DBAL)](https://www.doctrine-project.org/projects/dbal.html) it is built upon.
+## コードレビュー
 
+- [Google: コードレビューの開発者ガイド](https://google.github.io/eng-practices/review/)
+- [Phauer: コードレビューのガイドライン](https://phauer.com/2018/code-review-guidelines/)
 
-### [Stash](https://www.stashphp.com/index.html)
-Stashは、高価な関数やコードの結果をキャッシュすることで、コードを簡単に高速化することができます。データベースへの問い合わせや外部APIの呼び出しなどの特定のアクションは、実行に多くの時間を要しますが、短時間で同じ結果が得られる傾向があります。そのため、結果を保存しておいて、後で呼び出す方がはるかに効率的です。
+## ドキュメント
+
+- [Docsify ドキュメント](https://docsify.js.org/): このハンドブックで使っているツールです。`index.html` やサイドバーを変更する前に確認してください。
