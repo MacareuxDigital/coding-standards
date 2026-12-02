@@ -1,77 +1,52 @@
 # Macareux Digital Coding Standards
-## Clean Code Concepts for PHP
 
-I think this is a matter of personal taste. When is the code clean? When is it not? This is hard to say, but there are some general guidelines which you can follow to help improve your code. Below I have given the references that I use, and they have helped me so far.
+This handbook is the shared reference for how we build, review, test, secure, and release software at Macareux Digital. It is written for the people who use it every day: engineers, code reviewers, QA engineers, project leads, and AI coding agents.
 
-### 👉[Official Documentation](https://documentation.concretecms.org/developers/appendix/coding-style-guidelines)
+> **Draft notice:** This revision adds the Frontend, API Design, Testing and QA, AI-Assisted Development, and Documentation Guidelines sections, and restructures the Git and review guidance. These additions are pending team review. Until the team approves them, treat them as working guidance and raise questions during review.
 
-Follow the Concrete CMS [official documentation](https://documentation.concretecms.org/developers/appendix/coding-style-guidelines).
+## How to use this handbook
 
-### 👉[Clean Code PHP](https://github.com/jupeter/clean-code-php) 
-Clean Code PHP([jupeter/clean-code-php](https://github.com/jupeter/clean-code-php)), is a guide based on the book Clean Code: A Handbook of Agile Software Craftmanship, a classic programming book about writing maintainable code by [Uncle Bob Martin](https://twitter.com/unclebobmartin). I recommend this as a `Must Read` guideline.
+- Start with the [Quick Reference](dos-and-dont.md) for daily checks.
+- Open the detailed page for your task when you need more depth.
+- Each page explains what to do and, where it matters, why.
 
-### 👉[PHP-CS-Fixer](https://github.com/FriendsOfPHP/PHP-CS-Fixer)
+| Page | Use it when you are |
+| --- | --- |
+| [PHP / Concrete CMS](php-concrete-cms.md) | Writing or changing PHP code, packages, blocks, or single pages |
+| [Frontend](frontend.md) | Building Vue.js, JavaScript, or Tailwind CSS interfaces |
+| [API Design](api-design.md) | Designing or changing a JSON or HTTP API |
+| [Git Workflow](git-workflow.md) | Creating branches, pull requests, releases, or hotfixes |
+| [Code Review](code-review.md) | Requesting or giving a review |
+| [Testing and QA](testing-qa.md) | Deciding what to test, handing off to QA, or verifying a release |
+| [Security](security.md) | Handling input, output, uploads, secrets, or deployment |
+| [AI-Assisted Development](ai-assisted-development.md) | Using Cursor, Junie, Claude Code, Codex, or similar tools |
+| [Documentation Guidelines](documentation-standards.md) | Writing a README, changelog, API doc, or setup guide |
 
-Check their [official documentation](https://cs.symfony.com/) to integrate with your IDE. Also, Concrete CMS has a command (from 8.5.3) to use it. Please run `./concrete/bin/concrete5 c5:phpcs --help` for detail.
+## Requirement levels
 
-### 👉Tips & Tricks
+- **Must** means the rule applies to every project unless the project documents an exception.
+- **Should** means the rule is the default. Deviate only with a reason you can explain in the pull request.
+- **Can** means an option you may use when it helps.
 
-- Writing [Clean Code In PHP](https://github.com/jupeter/clean-code-php).
-- [PHP 8 tricks](https://latteandcode.medium.com/php-8-tricks-that-will-help-you-write-cleaner-code-374c71daffb6) that will help you write cleaner code.
+## Project rules take precedence for project details
 
-## Package development
+Each project may define details such as its branching model, deployment steps, supported PHP version, or test commands. Those details belong in the project's own `README.md`, `CONTRIBUTING.md`, or `AGENTS.md`. Where a project rule conflicts with this handbook, the project rule applies for that project, and the difference should be stated in its README.
 
-### 👉[Basic Requirements](https://documentation.concretecms.org/developers/packages/overview)
+## Glossary
 
-The followings are the basic requirements when you make a package-
+Use these terms consistently in tickets, pull requests, and reviews.
 
-- Add token validation to all form, ajax request and important actions. See [Security & XSS Protection](security.md).
-- Add form input validation to the controller.
-- Add basic HTML validation to the view. Javascript validation would be plus.  
-- Sanitize input before saving into the database. See [Security & XSS Protection](security.md).
-- Sanitize output variables. See [Security & XSS Protection](security.md).
-- Add a [confirmation dialog](https://documentation.concretecms.org/tutorials/how-to-create-alert-notifications-and-modals) to non-returnable actions.
-- Try to keep your `controllers` and `views` slim as much as possible. Don't hesitate to create a new class or element. Use [Traits](https://www.php.net/manual/en/language.oop5.traits.php) to avoid code repeat.
-- Please use [semantic versioning](https://semver.org/).
-- Add [README.md](https://docs.github.com/en/github/creating-cloning-and-archiving-repositories/creating-a-repository-on-github/about-readmes) & [CHANGELOG.md](https://changelog.md) files. You may use [https://www.makeareadme.com](https://www.makeareadme.com) to make a README file. And [https://keepachangelog.com](https://keepachangelog.com) to make a changelog.
-- Don't use aliases in controller.
-- Don't use [deprecated codes](https://documentation.concretecms.org/developers/appendix/deprecated-code-reference-ongoing).
-- Follow the [style guide](https://documentation.concretecms.org/developers/appendix/style-guide).
-- Write PHP codes with updated syntax based on the project version compatibility. e.g., Use [Type Declarations](https://www.php.net/manual/en/language.types.declarations.php) as much as possible. You may check [this list](https://mlocati.github.io/articles/php-type-hinting.html) to know about PHP version compatibility.
-- Use `md_` as a prefix of our packages handle.
-
-
-### 👉[Block Types](https://documentation.concretecms.org/developers/working-with-blocks)
-
-
-### 👉[Config](https://documentation.concretecms.org/developers/framework/configuration-and-keyvalue-storage/storing-configuration-values)
-
-- Contents (Block Types, Single Pages, Express Objects etc.) can be installed [Programmatically](https://documentation.concretecms.org/developers/packages/programmatically-creating-composer-forms-and-controls) or using [CIF](https://documentation.concretecms.org/developers/packages/concrete5-cif-format-1) files. `CIF` is the recommended way to use.
-- Add an example config file (if any). e.g., `example.concrete.php`
-
-
-### 👉[Routes](https://documentation.concretecms.org/developers/framework/routing/introduction)
-
-- Follow the [official guide](https://documentation.concretecms.org/developers/framework/routing/including-routes-in-packages) to register routes.
-
-### 👉[Single Pages](https://documentation.concretecms.org/developers/pages-themes/working-with-pages/single-pages/overview)
-
-- Follow the [official guide](https://documentation.concretecms.org/developers/pages-themes/working-with-pages/single-pages/sending-data-to-a-page-view) to send data to and from a controller into the page view. Please avoid using ajax unnecessarily.
-
-### 👉[MyPackage](https://github.com/biplobice/MyPackage)
-
-I've created this skeleton package  as a starting point to develop packages. You can get ideas from here. Feel free to make a pull request to improve this repository.
-
-## Performance
-- Avoid duplicate MySQL queries.
-- Use [Object Caching](https://documentation.concretecms.org/developers/framework/caching/overview) to improve performance.
-
-
-## Test
-- Write [PHPUnit](https://phpunit.de/) tests to test your package.
-
-
-## Documentation
-- Add [phpDocumentor tags](https://manual.phpdoc.org/HTMLSmartyConverter/HandS/phpDocumentor/tutorial_tags.pkg.html) in DocBlocks.
-- Use [phpDocumentor](https://www.phpdoc.org/) to generate the PHP code documentation.
-- Use [ApiDocJS](https://apidocjs.com/) to generate the REST api doc.
+| English | Japanese | Meaning |
+| --- | --- | --- |
+| Backlog issue | Backlog の課題 | The task or defect tracked in Backlog, identified by a key such as `PROJ-123` |
+| Pull request (PR) | プルリクエスト | A request to merge a branch into another branch, reviewed before merge |
+| Code review | コードレビュー | Review of a change by one or more people before it is merged |
+| Blocking comment | ブロッキングコメント | A comment that must be resolved before merge |
+| Non-blocking comment | 非ブロッキングコメント | A suggestion that the author may decide on |
+| Self-testing | セルフテスト | Testing your own change in a development environment before review |
+| QA handoff | QA への引き渡し | Information given to QA so they can test a change without guessing |
+| Staging | ステージング | A production-like environment used for final verification |
+| Release | リリース | A version prepared for production, usually tagged |
+| Hotfix | ホットフィックス | An urgent fix applied to production |
+| Rollback | ロールバック | Returning production to a previous known-good version |
+| Regression | リグレッション | A previously working behavior that breaks after a change |
